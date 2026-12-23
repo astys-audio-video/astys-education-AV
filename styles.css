@@ -1,0 +1,1395 @@
+/* ==========================================================================
+   Astys | Education AV Solutions
+   Stylesheet extracted and formatted from Astys_Education_AV_Presentation (2).html
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens (CSS Custom Properties)
+   -------------------------------------------------------------------------- */
+:root {
+  --navy: #082747;
+  --navy2: #103b62;
+  --ink: #10283f;
+  --blue: #2470a6;
+  --muted: #53687c;
+  --paper: #fff;
+  --pale: #f2f6f9;
+  --line: #dbe3ea;
+  --nav: 78px;
+  --max: 1370px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base & Reset Styles
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav);
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: white;
+  line-height: 1.55;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #58a8dc;
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Header & Navigation
+   -------------------------------------------------------------------------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+}
+
+.nav-inner {
+  height: var(--nav);
+  max-width: var(--max);
+  margin: auto;
+  padding: 0 clamp(18px, 4vw, 58px);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo-wrap {
+  width: 136px;
+  height: 44px;
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.logo-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.header-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: #6b7c8b;
+  border-left: 1px solid #d5dce3;
+  padding-left: 18px;
+  white-space: nowrap;
+}
+
+.nav-inner nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.nav-inner nav a:hover,
+.chapter-links a:hover,
+.text-link:hover {
+  color: var(--blue);
+}
+
+.present-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--navy);
+  color: white;
+  background: var(--navy);
+  padding: 10px 18px;
+  border-radius: 7px;
+  font-weight: 650;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.play {
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.progress-line {
+  height: 3px;
+  background: #eaf0f5;
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+}
+
+.progress-line div {
+  width: 0;
+  height: 100%;
+  background: #3384b8;
+  transition: width 0.15s;
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero Section & Shared Typography
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: min(730px, calc(100svh - var(--nav)));
+  display: grid;
+  grid-template-columns: minmax(0, 47%) minmax(0, 53%);
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.hero-content {
+  padding: clamp(60px, 7vw, 110px) clamp(28px, 4vw, 64px) 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 760px;
+  justify-self: end;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  color: #315e80;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.4;
+  margin-bottom: 22px;
+}
+
+.eyebrow span {
+  width: 20px;
+  height: 2px;
+  background: #3e87b7;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(49px, 5.5vw, 88px);
+  line-height: 1.01;
+  letter-spacing: -0.052em;
+  font-weight: 790;
+  margin: 0 0 26px;
+}
+
+h1 em,
+h2 em {
+  font-style: normal;
+  color: #2776ab;
+}
+
+h2 {
+  font-size: clamp(37px, 4.1vw, 66px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  font-weight: 770;
+  margin-bottom: 25px;
+}
+
+.hero-content p {
+  font-size: clamp(17px, 1.6vw, 23px);
+  max-width: 530px;
+  color: #516579;
+  line-height: 1.55;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.btn {
+  border-radius: 7px;
+  padding: 14px 20px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.3;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: background 0.18s, color 0.18s;
+}
+
+.primary {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.primary:hover,
+.present-btn:hover {
+  background: #1d5279;
+}
+
+.secondary {
+  background: white;
+  color: var(--navy);
+  border-color: #c8d4df;
+}
+
+.secondary:hover {
+  background: #e7eff5;
+}
+
+.hero-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 45px;
+  padding-top: 23px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 650;
+  color: #5c7082;
+  width: 100%;
+}
+
+.hero-bottom span + span:before {
+  content: "·";
+  margin-right: 12px;
+  color: #76a2bd;
+}
+
+/* --------------------------------------------------------------------------
+   5. Photo Sprite Sheet (3x2 grid of illustrative concept photos)
+   -------------------------------------------------------------------------- */
+.photo {
+  background-image: url('assets/solution-photos-sprite.png');
+  background-repeat: no-repeat;
+  background-size: 300% 200%;
+  background-color: #14324c;
+}
+
+.auditorium {
+  background-position: 0% 0%;
+}
+
+.classroom {
+  background-position: 50% 0%;
+}
+
+.corridor {
+  background-position: 100% 0%;
+}
+
+.seminar {
+  background-position: 0% 100%;
+}
+
+.sports {
+  background-position: 50% 100%;
+}
+
+.acoustic {
+  background-position: 100% 100%;
+}
+
+.hero-image {
+  min-height: 500px;
+  position: relative;
+}
+
+.hero-image:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 39, 71, 0.12), transparent 25%);
+}
+
+.hero-image-caption {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  z-index: 3;
+  color: white;
+  background: rgba(8, 30, 48, 0.65);
+  padding: 7px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Shared Section Layout & Intro Section
+   -------------------------------------------------------------------------- */
+.section-inner {
+  max-width: var(--max);
+  margin: auto;
+  padding: clamp(58px, 7vw, 110px) clamp(24px, 5vw, 72px);
+  width: 100%;
+}
+
+.slide:not(.hero) {
+  display: flex;
+  align-items: center;
+  min-height: 580px;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: clamp(44px, 7vw, 110px);
+  align-items: center;
+}
+
+.lead {
+  font-size: clamp(17px, 1.5vw, 21px);
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 700px;
+}
+
+.text-link {
+  display: inline-block;
+  border-bottom: 1px solid currentColor;
+  color: #236b9b;
+  font-weight: 700;
+  margin-top: 28px;
+  padding-bottom: 3px;
+}
+
+.intro-aside {
+  border-left: 1px solid var(--line);
+  padding-left: 32px;
+  display: grid;
+  gap: 0;
+}
+
+.intro-aside > div {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.intro-aside > div:first-child {
+  padding-top: 0;
+}
+
+.intro-aside > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.mini-label {
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.intro-aside h3 {
+  font-size: 23px;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.intro-aside p,
+.process p {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   7. Chapter Strip & Solution Sections
+   -------------------------------------------------------------------------- */
+.chapter-strip {
+  background: var(--navy);
+  padding: 18px clamp(24px, 5vw, 72px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px 36px;
+  color: white;
+  font-weight: 700;
+}
+
+.chapter-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: #c1d7e7;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.solution-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(30px, 6vw, 94px);
+}
+
+.solution-grid.reverse .solution-media {
+  order: 2;
+}
+
+.solution-media {
+  position: relative;
+}
+
+.solution-media .photo {
+  height: auto;
+  aspect-ratio: 1.14 / 1;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(8, 39, 71, 0.12);
+}
+
+.photo-caption {
+  display: block;
+  margin-top: 11px;
+  font-size: 12px;
+  color: #667b8e;
+}
+
+.solution-copy h2 {
+  font-size: clamp(34px, 3.85vw, 58px);
+}
+
+.pale {
+  background: var(--pale);
+}
+
+.feature-list {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.feature-list > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0 14px 24px;
+  position: relative;
+}
+
+.feature-list > div:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 2px solid #3581b3;
+  border-radius: 50%;
+  position: absolute;
+  left: 1px;
+  top: 21px;
+}
+
+.feature-list strong {
+  font-size: 17px;
+}
+
+.feature-list span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.outcome {
+  margin-top: 23px;
+  border-left: 3px solid #4486ae;
+  padding-left: 14px;
+  color: #3f627f;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Technology Portfolio (Dark Navy Section)
+   -------------------------------------------------------------------------- */
+.technology,
+.contact {
+  background: var(--navy);
+  color: white;
+}
+
+.technology h2 em,
+.contact h2 em {
+  color: #86c0e9;
+}
+
+.technology .lead,
+.contact .lead {
+  color: #cbdeec;
+}
+
+.eyebrow.light,
+.fine.light {
+  color: #b9d4e6;
+}
+
+.light span {
+  background: #87c0e8;
+}
+
+.brands {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #416080;
+  border-left: 1px solid #416080;
+  margin: 42px 0 18px;
+}
+
+.brands div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 118px;
+  border-right: 1px solid #416080;
+  border-bottom: 1px solid #416080;
+  text-align: center;
+  padding: 20px 16px;
+}
+
+.brand-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+}
+
+.brand-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(160px, 100%);
+  max-height: 36px;
+  object-fit: contain;
+}
+
+/* Optical sizing adjustments so each wordmark/badge carries similar weight */
+.brand-logo-jbl {
+  max-height: 50px;
+}
+
+.brand-logo-ev {
+  max-width: min(168px, 100%);
+  max-height: 34px;
+}
+
+.brand-logo-martin {
+  max-height: 50px;
+}
+
+.brand-logo-bose {
+  max-width: min(158px, 100%);
+  max-height: 22px;
+}
+
+.brand-logo-shure {
+  max-width: min(148px, 100%);
+  max-height: 26px;
+}
+
+.brand-logo-yamaha {
+  max-width: min(158px, 100%);
+  max-height: 34px;
+}
+
+.brand-logo-crown {
+  max-width: min(146px, 100%);
+  max-height: 38px;
+}
+
+.brand-logo-epson {
+  max-width: min(138px, 100%);
+  max-height: 28px;
+}
+
+.brands small {
+  color: #aac3d8;
+  font-size: 13px;
+}
+
+.fine {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   9. Approach / Execution Process & Service Support
+   -------------------------------------------------------------------------- */
+.process {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  margin-top: 42px;
+}
+
+.process article {
+  padding: 24px 24px 24px 0;
+  border-right: 1px solid var(--line);
+}
+
+.process article + article {
+  padding-left: 24px;
+}
+
+.process article:last-child {
+  border-right: 0;
+}
+
+.step-mark {
+  font-weight: 800;
+  color: #266d9c;
+  border: 1px solid #a8c8dc;
+  background: #eff6fa;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  margin-bottom: 18px;
+}
+
+.process h3 {
+  font-size: 24px;
+  margin-bottom: 8px;
+  letter-spacing: -0.025em;
+}
+
+.scope-line {
+  margin-top: 30px;
+  padding: 24px 28px;
+  background: #edf4f8;
+  border-left: 3px solid var(--blue);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+
+.scope-line span {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.support .btn {
+  margin-top: 26px;
+}
+
+/* --------------------------------------------------------------------------
+   10. Contact Section & Enquiry Form
+   -------------------------------------------------------------------------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: clamp(28px, 7vw, 100px);
+  align-items: center;
+}
+
+.contact-person {
+  display: grid;
+  gap: 3px;
+  margin-top: 30px;
+}
+
+.contact-person strong {
+  font-size: 22px;
+}
+
+.contact-person span {
+  font-size: 15px;
+  color: #b8d2e4;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin: 20px 0 12px;
+  align-items: center;
+}
+
+.contact-links a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.contact-panel {
+  background: white;
+  color: var(--ink);
+  border-radius: 14px;
+  padding: clamp(24px, 4vw, 38px);
+}
+
+.contact-panel h3 {
+  font-size: 27px;
+  letter-spacing: -0.03em;
+}
+
+.contact-panel p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 8px 0 22px;
+}
+
+.contact-panel form {
+  display: grid;
+  gap: 10px;
+}
+
+.contact-panel label {
+  font-weight: 650;
+  font-size: 14px;
+}
+
+.contact-panel input,
+.contact-panel select,
+.contact-panel textarea {
+  width: 100%;
+  padding: 12px 11px;
+  border: 1px solid #cbd6e0;
+  background: white;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 16px;
+  resize: vertical;
+  margin-bottom: 6px;
+}
+
+.contact-panel button {
+  margin-top: 7px;
+}
+
+/* --------------------------------------------------------------------------
+   11. Footer
+   -------------------------------------------------------------------------- */
+footer {
+  padding: 24px clamp(18px, 5vw, 65px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+}
+
+footer .logo-wrap {
+  width: 105px;
+  height: 34px;
+}
+
+/* --------------------------------------------------------------------------
+   12. Presentation Mode & Slide Deck Controls
+   -------------------------------------------------------------------------- */
+.deck-controls {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: white;
+  border-top: 1px solid var(--line);
+  padding: 12px clamp(10px, 3vw, 35px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  box-shadow: 0 -4px 16px rgba(9, 40, 72, 0.07);
+}
+
+.deck-controls[hidden] {
+  display: none;
+}
+
+.deck-controls button,
+.deck-controls select {
+  border-radius: 6px;
+  padding: 9px 13px;
+  background: white;
+  border: 1px solid #c1d0dd;
+  color: var(--navy);
+  font-weight: 650;
+  font-size: 14px;
+}
+
+.deck-controls button:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.deck-controls #next {
+  background: var(--navy);
+  color: white;
+}
+
+.deck-middle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.deck-middle span {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.presenting {
+  padding-bottom: 66px;
+}
+
+.presenting .header .nav-inner nav,
+.presenting .header-label,
+.presenting #start-presentation,
+.presenting .chapter-strip,
+.presenting footer,
+.presenting .slide:not(.active) {
+  display: none;
+}
+
+.presenting .slide.active {
+  min-height: calc(100svh - var(--nav) - 66px);
+}
+
+.presenting .slide.active .section-inner {
+  padding-block: clamp(24px, 4vw, 72px);
+}
+
+.presenting .hero.active .hero-content {
+  padding-block: 30px;
+}
+
+.presenting .hero.active .hero-image {
+  min-height: 0;
+}
+
+.presenting .header .nav-inner {
+  height: var(--nav);
+}
+
+.presenting .header .nav-inner:after {
+  content: "Education AV presentation";
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.presenting .solution-media .photo {
+  max-height: 56vh;
+}
+
+.presenting .hero-bottom {
+  margin-top: 24px;
+}
+
+.presenting .hero h1 {
+  font-size: clamp(44px, 5.3vw, 84px);
+}
+
+.presenting .hero-actions {
+  margin-top: 22px;
+}
+
+/* --------------------------------------------------------------------------
+   13. Responsive Breakpoints (Core Layout)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1050px) {
+  .header-label {
+    display: none;
+  }
+
+  .nav-inner nav {
+    gap: 20px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-content {
+    padding: 50px 28px;
+  }
+
+  .hero-bottom {
+    gap: 7px;
+  }
+
+  .hero-bottom span + span:before {
+    margin-right: 7px;
+  }
+
+  .solution-grid {
+    gap: 38px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --nav: 64px;
+  }
+
+  .nav-inner {
+    padding-inline: 17px;
+    gap: 12px;
+  }
+
+  .logo-wrap {
+    width: 112px;
+    height: 37px;
+  }
+
+  .nav-inner nav {
+    display: none;
+  }
+
+  .present-btn {
+    margin-left: auto;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .hero-content {
+    max-width: none;
+    padding: 50px 24px 32px;
+  }
+
+  .hero h1 {
+    font-size: clamp(49px, 12vw, 72px);
+  }
+
+  .hero-image {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 1.25 / 1;
+  }
+
+  .hero-image-caption {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  .hero-bottom {
+    margin-top: 28px;
+    padding-top: 17px;
+  }
+
+  .hero-actions {
+    margin-top: 25px;
+  }
+
+  .section-inner {
+    padding: 54px 24px;
+  }
+
+  .slide:not(.hero) {
+    min-height: 0;
+  }
+
+  .intro-grid,
+  .solution-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .solution-grid.reverse .solution-media {
+    order: 0;
+  }
+
+  .solution-media .photo {
+    aspect-ratio: 1.2 / 1;
+    border-radius: 10px;
+  }
+
+  .solution-copy h2 {
+    font-size: 42px;
+  }
+
+  .eyebrow {
+    margin-bottom: 15px;
+  }
+
+  .intro-aside {
+    padding-left: 20px;
+  }
+
+  .chapter-strip {
+    justify-content: flex-start;
+    padding: 20px 24px;
+    gap: 12px;
+  }
+
+  .chapter-links {
+    gap: 10px 16px;
+  }
+
+  .brands {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 30px;
+  }
+
+  .brands div {
+    min-height: 98px;
+    padding: 16px 12px;
+  }
+
+  .brand-logo-wrap {
+    height: 44px;
+  }
+
+  .brand-logo {
+    max-width: min(128px, 100%);
+    max-height: 30px;
+  }
+
+  .brand-logo-jbl,
+  .brand-logo-martin {
+    max-height: 42px;
+  }
+
+  .brand-logo-bose {
+    max-height: 18px;
+  }
+
+  .process {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 25px;
+  }
+
+  .process article {
+    padding: 20px 15px 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .process article + article {
+    padding-left: 15px;
+  }
+
+  .process article:nth-child(2) {
+    border-right: 0;
+  }
+
+  .process article:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .process article:nth-child(4) {
+    border-right: 0;
+  }
+
+  .scope-line {
+    padding: 18px;
+  }
+
+  .contact-panel {
+    padding: 24px;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .deck-controls {
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+
+  .deck-controls button,
+  .deck-controls select {
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+
+  .deck-middle {
+    gap: 6px;
+  }
+
+  .deck-controls #full-screen {
+    display: none;
+  }
+
+  .deck-middle select {
+    max-width: 135px;
+  }
+
+  .presenting .slide.active {
+    min-height: calc(100svh - var(--nav) - 60px);
+    align-items: flex-start;
+  }
+
+  .presenting .header .nav-inner:after {
+    font-size: 12px;
+  }
+
+  .presenting .hero.active .hero-image {
+    min-height: 0;
+    aspect-ratio: 1.45 / 1;
+  }
+
+  .presenting .solution-media .photo {
+    max-height: none;
+  }
+
+  .presenting .slide.active .section-inner {
+    padding-top: 34px;
+    padding-bottom: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Clientele & Cross-Sector Portfolio Sections
+   -------------------------------------------------------------------------- */
+.clients .section-inner {
+  padding-block: clamp(36px, 4vw, 68px);
+}
+
+.clients h2 {
+  margin-bottom: 15px;
+}
+
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 27px;
+}
+
+.education-client {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 156px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 12px;
+  text-align: center;
+}
+
+.education-client h3 {
+  font-size: clamp(14px, 1.3vw, 17px);
+  line-height: 1.3;
+  font-weight: 700;
+  max-width: 280px;
+}
+
+.client-logo {
+  max-width: 100%;
+  width: 180px;
+  height: 90px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.text-reference .client-name-mark {
+  height: 90px;
+  display: grid;
+  place-items: center;
+  font-size: clamp(24px, 2.5vw, 36px);
+  font-weight: 750;
+  color: var(--navy);
+  letter-spacing: -0.035em;
+}
+
+.client-note {
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.sector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+  align-items: stretch;
+}
+
+.client-sector {
+  padding: 17px 21px;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  border-radius: 6px;
+}
+
+.client-sector:nth-child(4) {
+  grid-column: span 2;
+}
+
+.client-sector h3 {
+  font-size: 19px;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.client-sector ul {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.client-sector:nth-child(4) ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+}
+
+.presenting .clients.active .section-inner {
+  padding-block: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   15. Responsive Breakpoints (Clientele & Nav Refinements)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1000px) {
+  .nav-inner nav {
+    gap: 15px;
+  }
+
+  .nav-inner nav a {
+    white-space: nowrap;
+  }
+
+  .client-sector {
+    padding: 15px 14px;
+  }
+
+  .client-sector ul {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .client-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .education-client {
+    min-height: 146px;
+    padding: 10px 8px;
+  }
+
+  .client-logo {
+    width: 135px;
+    height: 78px;
+  }
+
+  .text-reference .client-name-mark {
+    height: 78px;
+    font-size: 24px;
+  }
+
+  .sector-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .client-sector:nth-child(4) {
+    grid-column: auto;
+  }
+
+  .client-sector:nth-child(4) ul {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .client-sector ul {
+    font-size: 14px;
+  }
+
+  .presenting .clients.active .section-inner {
+    padding-block: 30px;
+  }
+
+  .client-sector {
+    padding: 16px;
+  }
+}
